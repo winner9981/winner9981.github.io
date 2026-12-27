@@ -16,7 +16,7 @@ document.getElementById('go').onclick=async()=>{
   const secret=document.getElementById('secret').value.trim();
   try{
     const body=new URLSearchParams({grant_type:'authorization_code',client_id:'5ac0a53b-d477-480c-8797-b305ecf42503',client_secret:secret,code:code,redirect_uri:'https://winner9981.github.io/callback',audience:'https://fleet-api.prd.na.vn.cloud.tesla.com'});
-    const r=await fetch('https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+    const r=await fetch('https://auth.tesla.com/oauth2/v3/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
     const t=await r.text();
     out.textContent='HTTP '+r.status+'\n'+t+'\n\n위 내용 전체를 복사해서 이안에게 보내주세요.';
   }catch(e){out.textContent='오류: '+e.message;}
