@@ -23,6 +23,8 @@ document.getElementById('go').onclick=async()=>{
     log('토큰 응답 HTTP '+r1.status);
     if(!r1.ok){log(t1);return;}
     const token=JSON.parse(t1).access_token;
+    log('아래 토큰 전체를 복사해서 이안에게 보내주세요:');
+    log(token);
     log('2) 도메인 등록 중...');
     const r2=await fetch('https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/partner_accounts',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({domain:'winner9981.github.io'})});
     log('등록 응답 HTTP '+r2.status);
