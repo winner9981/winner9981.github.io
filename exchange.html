@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla Token Exchange</title>
+<style>body{font-family:sans-serif;margin:24px;line-height:1.5}input{width:100%;padding:12px;font-size:16px;box-sizing:border-box}button{width:100%;padding:14px;font-size:17px;margin-top:12px}pre{white-space:pre-wrap;word-break:break-all;background:#f2f2f2;padding:12px}</style>
+</head><body>
+<h2>테슬라 토큰 발급</h2>
+<p>Client Secret을 붙여넣고 버튼을 눌러주세요.</p>
+<input id="secret" type="password" placeholder="Client Secret" autocomplete="off">
+<button id="go">토큰 발급</button>
+<pre id="out"></pre>
+<script>
+const out=document.getElementById('out');
+document.getElementById('go').onclick=async()=>{
+  out.textContent='요청 중...';
+  const code=new URLSearchParams(location.search).get('code');
+  const secret=document.getElementById('secret').value.trim();
+  try{
+    const body=new URLSearchParams({grant_type:'authorization_code',client_id:'5ac0a53b-d477-480c-8797-b305ecf42503',client_secret:secret,code:code,redirect_uri:'https://winner9981.github.io/callback',audience:'https://fleet-api.prd.na.vn.cloud.tesla.com'});
+    const r=await fetch('https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+    const t=await r.text();
+    out.textContent='HTTP '+r.status+'\n'+t+'\n\n위 내용 전체를 복사해서 이안에게 보내주세요.';
+  }catch(e){out.textContent='오류: '+e.message;}
+};
+</script></body></html>
