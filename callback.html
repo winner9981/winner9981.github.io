@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla Auth Callback</title>
+<style>body{font-family:sans-serif;margin:24px;line-height:1.5}textarea{width:100%;height:140px;font-size:14px}button{width:100%;padding:14px;font-size:17px;margin-top:12px}</style>
+</head><body>
+<h2>테슬라 인증 코드</h2>
+<p>아래 코드를 전체 복사해서 이안에게 보내주세요.</p>
+<textarea id="code" readonly></textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('code').value);this.textContent='복사됨'">코드 복사</button>
+<script>
+const p=new URLSearchParams(location.search);
+document.getElementById('code').value=p.get('code')||('오류: '+(p.get('error')||'코드 없음'));
+</script></body></html>
